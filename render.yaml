@@ -1,16 +1,17 @@
 services:
   - type: web
-    name: random-voucher-shohei
-    runtime: static
-    buildCommand: mkdir -p public && cp index.html style.css app.js batch-ui.js batch-engine.js batch-worker.js public/
-    staticPublishPath: ./public
-    headers:
-      - path: /*
-        name: X-Frame-Options
-        value: DENY
-      - path: /*
-        name: Referrer-Policy
-        value: no-referrer
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
+    name: shohei-card-team
+    runtime: node
+    plan: starter
+    buildCommand: npm run build && npm test
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: shohei-rules
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /var/data
