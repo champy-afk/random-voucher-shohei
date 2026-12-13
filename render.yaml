@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: shohei-card-team
+    name: shohei-voucher
     runtime: node
     plan: starter
     buildCommand: npm run build && npm test

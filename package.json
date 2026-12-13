@@ -1,5 +1,5 @@
 {
-  "name":"shohei-render","private":true,"type":"module",
+  "name":"shohei-voucher","private":true,"type":"module",
   "engines":{"node":">=22.14 <23"},
   "scripts":{"build":"node scripts/bundle.mjs","start":"node server.mjs","test":"node scripts/test-order.mjs && node scripts/test-shared.mjs && node scripts/test-persistence.mjs"}
 }
