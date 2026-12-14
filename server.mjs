@@ -1,3 +1,4 @@
+import {voucherAPI} from "./voucher-api.mjs";
 import http from 'node:http';
 import fs from 'node:fs';
 import worker from './dist/server/index.js';
@@ -18,6 +19,7 @@ http.createServer(async(req,res)=>{
       if((size+=chunk.length)>524288){res.writeHead(413);return res.end();}
       chunks.push(chunk);
     }
+    if(url.pathname==="/api/vouchers") return voucherAPI(req,res,Buffer.concat(chunks));
     const response=await worker.fetch(new Request(url,{method:req.method,headers:req.headers,
       body:req.method==='POST'?Buffer.concat(chunks):undefined}),{DB});
     res.writeHead(response.status,{'X-Frame-Options':'DENY',...Object.fromEntries(response.headers)});
